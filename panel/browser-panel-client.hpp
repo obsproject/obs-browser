@@ -28,96 +28,92 @@ public:
 	}
 
 	/* CefClient */
-	virtual CefRefPtr<CefLoadHandler> GetLoadHandler() override;
-	virtual CefRefPtr<CefDisplayHandler> GetDisplayHandler() override;
+	CefRefPtr<CefLoadHandler> GetLoadHandler() override { return this; };
+	CefRefPtr<CefDisplayHandler> GetDisplayHandler() override { return this; };
 #if CHROME_VERSION_BUILD >= 6533
-	virtual CefRefPtr<CefCommandHandler> GetCommandHandler() override;
-	virtual CefRefPtr<CefPermissionHandler> GetPermissionHandler() override;
+	CefRefPtr<CefCommandHandler> GetCommandHandler() override { return this; };
+	CefRefPtr<CefPermissionHandler> GetPermissionHandler() override { return this; };
 #endif
-	virtual CefRefPtr<CefRequestHandler> GetRequestHandler() override;
-	virtual CefRefPtr<CefLifeSpanHandler> GetLifeSpanHandler() override;
-	virtual CefRefPtr<CefKeyboardHandler> GetKeyboardHandler() override;
-	virtual CefRefPtr<CefFocusHandler> GetFocusHandler() override;
-	virtual CefRefPtr<CefContextMenuHandler> GetContextMenuHandler() override;
-	virtual CefRefPtr<CefJSDialogHandler> GetJSDialogHandler() override;
+	CefRefPtr<CefRequestHandler> GetRequestHandler() override { return this; };
+	CefRefPtr<CefLifeSpanHandler> GetLifeSpanHandler() override { return this; };
+	CefRefPtr<CefKeyboardHandler> GetKeyboardHandler() override { return this; };
+	CefRefPtr<CefFocusHandler> GetFocusHandler() override { return this; };
+	CefRefPtr<CefContextMenuHandler> GetContextMenuHandler() override { return this; };
+	CefRefPtr<CefJSDialogHandler> GetJSDialogHandler() override { return this; };
 
 	/* CefCommandHandler */
 #if CHROME_VERSION_BUILD >= 6533
-	virtual bool OnChromeCommand(CefRefPtr<CefBrowser> browser, int command_id,
-				     cef_window_open_disposition_t disposition) override;
+	bool OnChromeCommand(CefRefPtr<CefBrowser> browser, int command_id,
+			     cef_window_open_disposition_t disposition) override;
 
 	/* CefPermissionHandler */
-	virtual bool OnShowPermissionPrompt(CefRefPtr<CefBrowser> browser, uint64_t prompt_id,
-					    const CefString &requesting_origin, uint32_t requested_permissions,
-					    CefRefPtr<CefPermissionPromptCallback> callback) override;
+	bool OnShowPermissionPrompt(CefRefPtr<CefBrowser> browser, uint64_t prompt_id,
+				    const CefString &requesting_origin, uint32_t requested_permissions,
+				    CefRefPtr<CefPermissionPromptCallback> callback) override;
 
 #endif
 
 	/* CefDisplayHandler */
-	virtual void OnTitleChange(CefRefPtr<CefBrowser> browser, const CefString &title) override;
+	void OnTitleChange(CefRefPtr<CefBrowser> browser, const CefString &title) override;
 
 	/* CefRequestHandler */
-	virtual bool OnBeforeBrowse(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
-				    CefRefPtr<CefRequest> request, bool user_gesture, bool is_redirect) override;
+	bool OnBeforeBrowse(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame, CefRefPtr<CefRequest> request,
+			    bool user_gesture, bool is_redirect) override;
 
-	virtual void OnLoadError(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
-				 CefLoadHandler::ErrorCode errorCode, const CefString &errorText,
-				 const CefString &failedUrl) override;
+	void OnLoadError(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame, CefLoadHandler::ErrorCode errorCode,
+			 const CefString &errorText, const CefString &failedUrl) override;
 
-	virtual bool OnOpenURLFromTab(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
-				      const CefString &target_url,
-				      CefRequestHandler::WindowOpenDisposition target_disposition,
-				      bool user_gesture) override;
+	bool OnOpenURLFromTab(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame, const CefString &target_url,
+			      CefRequestHandler::WindowOpenDisposition target_disposition, bool user_gesture) override;
 
 	/* CefLifeSpanHandler */
 #ifndef __APPLE__
-	virtual void OnAfterCreated(CefRefPtr<CefBrowser> browser) override;
+	void OnAfterCreated(CefRefPtr<CefBrowser> browser) override;
 #endif
-	virtual bool OnBeforePopup(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
+	bool OnBeforePopup(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
 #if CHROME_VERSION_BUILD >= 6834
-				   int popup_id,
+			   int popup_id,
 #endif
-				   const CefString &target_url, const CefString &target_frame_name,
-				   CefLifeSpanHandler::WindowOpenDisposition target_disposition, bool user_gesture,
-				   const CefPopupFeatures &popupFeatures, CefWindowInfo &windowInfo,
-				   CefRefPtr<CefClient> &client, CefBrowserSettings &settings,
-				   CefRefPtr<CefDictionaryValue> &extra_info, bool *no_javascript_access) override;
+			   const CefString &target_url, const CefString &target_frame_name,
+			   CefLifeSpanHandler::WindowOpenDisposition target_disposition, bool user_gesture,
+			   const CefPopupFeatures &popupFeatures, CefWindowInfo &windowInfo,
+			   CefRefPtr<CefClient> &client, CefBrowserSettings &settings,
+			   CefRefPtr<CefDictionaryValue> &extra_info, bool *no_javascript_access) override;
 
-	virtual void OnBeforeClose(CefRefPtr<CefBrowser> browser) override;
+	void OnBeforeClose(CefRefPtr<CefBrowser> browser) override;
 
 	/* CefFocusHandler */
-	virtual bool OnSetFocus(CefRefPtr<CefBrowser> browser, CefFocusHandler::FocusSource source) override;
+	bool OnSetFocus(CefRefPtr<CefBrowser> browser, CefFocusHandler::FocusSource source) override;
 
 	/* CefContextMenuHandler */
-	virtual void OnBeforeContextMenu(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
-					 CefRefPtr<CefContextMenuParams> params,
-					 CefRefPtr<CefMenuModel> model) override;
+	void OnBeforeContextMenu(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
+				 CefRefPtr<CefContextMenuParams> params, CefRefPtr<CefMenuModel> model) override;
 
 #if defined(_WIN32)
-	virtual bool RunContextMenu(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
-				    CefRefPtr<CefContextMenuParams> params, CefRefPtr<CefMenuModel> model,
-				    CefRefPtr<CefRunContextMenuCallback> callback) override;
+	bool RunContextMenu(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
+			    CefRefPtr<CefContextMenuParams> params, CefRefPtr<CefMenuModel> model,
+			    CefRefPtr<CefRunContextMenuCallback> callback) override;
 #endif
 
-	virtual bool OnContextMenuCommand(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
-					  CefRefPtr<CefContextMenuParams> params, int command_id,
-					  CefContextMenuHandler::EventFlags event_flags) override;
+	bool OnContextMenuCommand(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
+				  CefRefPtr<CefContextMenuParams> params, int command_id,
+				  CefContextMenuHandler::EventFlags event_flags) override;
 
 	/* CefLoadHandler */
-	virtual void OnLoadStart(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
-				 TransitionType transition_type) override;
+	void OnLoadStart(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
+			 TransitionType transition_type) override;
 
-	virtual void OnLoadEnd(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame, int httpStatusCode) override;
+	void OnLoadEnd(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame, int httpStatusCode) override;
 
 	/* CefKeyboardHandler */
-	virtual bool OnPreKeyEvent(CefRefPtr<CefBrowser> browser, const CefKeyEvent &event, CefEventHandle os_event,
-				   bool *is_keyboard_shortcut) override;
+	bool OnPreKeyEvent(CefRefPtr<CefBrowser> browser, const CefKeyEvent &event, CefEventHandle os_event,
+			   bool *is_keyboard_shortcut) override;
 
 	/* CefJSDialogHandler */
-	virtual bool OnJSDialog(CefRefPtr<CefBrowser> browser, const CefString &origin_url,
-				CefJSDialogHandler::JSDialogType dialog_type, const CefString &message_text,
-				const CefString &default_prompt_text, CefRefPtr<CefJSDialogCallback> callback,
-				bool &suppress_message) override;
+	bool OnJSDialog(CefRefPtr<CefBrowser> browser, const CefString &origin_url,
+			CefJSDialogHandler::JSDialogType dialog_type, const CefString &message_text,
+			const CefString &default_prompt_text, CefRefPtr<CefJSDialogCallback> callback,
+			bool &suppress_message) override;
 
 	QCefWidgetInternal *widget = nullptr;
 	std::string script;
