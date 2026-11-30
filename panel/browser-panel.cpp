@@ -13,6 +13,8 @@
 
 #ifdef __APPLE__
 #include <objc/objc.h>
+#else
+#include <QResizeEvent>
 #endif
 
 #include <obs-module.h>
@@ -183,6 +185,8 @@ QCefWidgetInternal::QCefWidgetInternal(QWidget *parent, const std::string &url_,
 #ifndef __APPLE__
 	window = new QWindow();
 	window->setFlags(Qt::FramelessWindowHint);
+	connect(window, &QWindow::screenChanged, this,
+		[this]() { QCoreApplication::postEvent(this, new QResizeEvent(size(), size())); });
 #endif
 }
 
