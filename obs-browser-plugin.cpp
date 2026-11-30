@@ -333,6 +333,11 @@ static void BrowserInit(void)
 	settings.multi_threaded_message_loop = false;
 #endif
 
+#ifdef _WIN32
+	// Use secondary icon from OBS exe for all windows
+	settings.chrome_app_icon_id = 102;
+#endif
+
 #if !defined(_WIN32) && !defined(__APPLE__)
 	// Override locale path from OBS binary path to plugin binary path
 	string locales = obs_get_module_binary_path(obs_current_module());
